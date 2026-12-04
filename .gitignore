@@ -1,0 +1,16 @@
+# Secretos: NUNCA al repositorio
+credenciales.h
+certificados.h
+*.pem
+*.pem.key
+*.pem.crt
+*.key
+*.crt
+
+# Archivos locales de cada computadora
+ip_placa.txt
+nodos.json
+lecturas.csv
+__pycache__/
+*.pyc
+build/
