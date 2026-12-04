@@ -1,0 +1,30 @@
+# ===== Reto 2 - La API ahora exige el encabezado X-API-Key =====
+# Cambia la IP por la de tu placa y la clave por tu API_KEY.
+# En PowerShell escribe curl.exe (no curl).
+
+# Leer los sensores (GET) con token -> 200
+curl -H "X-API-Key: iot-mesa03-2026" http://192.168.1.50/api/sensores
+
+# SIN token -> 401 (evidencia obligatoria del reto)
+curl -i http://192.168.1.50/api/sensores
+
+# Token equivocado -> 401
+curl -i -H "X-API-Key: clave-falsa" http://192.168.1.50/api/sensores
+
+# Encender el LED (POST con cuerpo JSON y token)
+curl -X POST http://192.168.1.50/api/led \
+  -H "X-API-Key: iot-mesa03-2026" \
+  -H "Content-Type: application/json" \
+  -d "{\"led\":true}"
+
+# Apagarlo
+curl -X POST http://192.168.1.50/api/led \
+  -H "X-API-Key: iot-mesa03-2026" \
+  -H "Content-Type: application/json" \
+  -d "{\"led\":false}"
+
+# El indice /api queda abierto (solo dice que la API existe)
+curl http://192.168.1.50/api
+
+# Ver tambien los encabezados y el codigo de estado
+curl -i -H "X-API-Key: iot-mesa03-2026" http://192.168.1.50/api/noexiste

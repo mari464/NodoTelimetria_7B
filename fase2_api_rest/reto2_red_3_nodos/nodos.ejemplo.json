@@ -1,0 +1,17 @@
+[
+  {
+    "nombre": "esp32-mesa-01",
+    "host": "http://10.253.229.171",
+    "api_key": "iot-mesa01-2026"
+  },
+  {
+    "nombre": "esp32-mesa-02",
+    "host": "http://10.253.229.218",
+    "api_key": "iot-mesa02-2026"
+  },
+  {
+    "nombre": "esp32-mesa-03",
+    "host": "http://10.253.229.241",
+    "api_key": "iot-mesa03-2026"
+  }
+]

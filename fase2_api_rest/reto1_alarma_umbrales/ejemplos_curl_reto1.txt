@@ -1,0 +1,30 @@
+# ===== RETO 1 - Alarma con umbrales en NVS =====
+# Cambia 192.168.1.50 por la IP de tu placa.
+# (En PowerShell usa curl.exe en lugar de curl)
+
+# 1. Configurar los tres umbrales (se guardan en NVS)
+curl -X POST http://192.168.1.50/api/umbrales \
+  -H "Content-Type: application/json" \
+  -d "{\"temp_max\":30,\"humedad_min\":40,\"luz_min\":20}"
+
+# 2. Cambiar solo uno (los demas se conservan)
+curl -X POST http://192.168.1.50/api/umbrales \
+  -H "Content-Type: application/json" \
+  -d "{\"temp_max\":28}"
+
+# 3. Leer los umbrales (repite esto DESPUES de reiniciar la placa)
+curl http://192.168.1.50/api/umbrales
+
+# 4. Lectura con el estado de la alarma
+curl http://192.168.1.50/api/sensores
+
+# 5. Lista de eventos (que umbral, valor medido y uptime_s)
+curl http://192.168.1.50/api/eventos
+
+# 6. Borrar eventos
+curl -X DELETE http://192.168.1.50/api/eventos
+
+# 7. Errores esperados (400)
+curl -i -X POST http://192.168.1.50/api/umbrales -d "hola"
+curl -i -X POST http://192.168.1.50/api/umbrales -d "{\"temp_max\":\"treinta\"}"
+curl -i -X POST http://192.168.1.50/api/umbrales -d "{\"humedad_min\":150}"
