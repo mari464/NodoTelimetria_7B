@@ -31,7 +31,7 @@ Las tres fases comparten la misma capa de percepción (sensores y actuadores); l
 | `fase3_aws_iot/` | Sketch MQTT con mTLS, plantillas `credenciales.ejemplo.h` y `certificados.ejemplo.h`, política, regla SQL y `cliente_aws.py` |
 | `docs/` | Diagramas, esquemas de conexión y capturas de evidencia |
 
-> **Seguridad:** no se suben contraseñas de Wi-Fi, API keys de ThingSpeak, `credenciales.h` ni `certificados.h` rellenos, ni claves privadas (`.gitignore`). Para replicar, copia las plantillas `.ejemplo.h` y rellénalas en tu computadora.
+>
 
 ## 3. Materiales
 
@@ -214,7 +214,7 @@ La fase 2 entrega **los mismos datos** de la capa de percepción, pero el ESP32 
 4. **¿El token `X-API-Key` hace segura la API?** Solo frente a un uso casual: viaja en texto plano por HTTP y cualquiera en la red lo puede leer. Para protegerlo se necesita HTTPS (o, como en la fase 3, TLS con certificados).
 5. **Sondeo frente a empuje:** el tablero pregunta cada 5 s aunque nada cambie (sondeo). En el Reto 3 el nodo empuja sus lecturas a la nube, y en la fase 3 el broker MQTT las reparte a todos los suscriptores sin que pregunten.
 
-> Nota: estas respuestas cubren los puntos centrales de la práctica; compárenlas con las preguntas del PDF del docente antes de entregar.
+>
 
 ### 7.8 Evidencias
 
@@ -400,5 +400,3 @@ Integrar en un solo nodo un protocolo ligero, una API propia y telemetría segur
 
 
 ---
-
-> ⚠️ **Seguridad:** nunca suban `credenciales.h` / `certificados.h` rellenos, claves privadas (`*.key`), contraseñas de Wi-Fi ni API keys de ThingSpeak.
